@@ -13,15 +13,8 @@
     color: #fff;
     min-height: 100vh;
   }
-  .wrap {
-    max-width: 1440px;
-    width: 100%;
-    margin: 0 auto;
-    padding: 20px 28px 32px;
-  }
-  @media (max-width: 700px) {
-    .wrap { padding: 14px 12px 24px; }
-  }
+  .wrap { max-width: 1440px; width: 100%; margin: 0 auto; padding: 20px 28px 32px; }
+  @media (max-width: 700px) { .wrap { padding: 14px 12px 24px; } }
   h1 { margin: 0 0 6px; font-size: clamp(24px, 4vw, 44px); }
   .sub { color: #b9c7d6; margin-bottom: 18px; font-size: 15px; }
 
@@ -31,9 +24,7 @@
     gap: 24px;
     align-items: start;
   }
-  @media (max-width: 920px) {
-    .game { grid-template-columns: 1fr; }
-  }
+  @media (max-width: 920px) { .game { grid-template-columns: 1fr; } }
 
   .tree-panel {
     background: rgba(255,255,255,.05);
@@ -51,7 +42,6 @@
       radial-gradient(circle at 50% 18%, #3b668f, #102131 74%);
     touch-action: manipulation;
   }
-
   .tree-stage {
     position: absolute;
     left: 50%;
@@ -61,83 +51,38 @@
     transform: translate(-50%, -50%) scale(var(--tree-scale, 1));
     transform-origin: center center;
   }
-
-  .tree {
-    position: relative;
-    width: 520px;
-    height: 680px;
-    cursor: crosshair;
-  }
+  .tree { position: relative; width: 520px; height: 680px; cursor: crosshair; }
 
   .trunk {
-    position: absolute;
-    left: 50%;
-    bottom: 4px;
-    width: 78px;
-    height: 125px;
+    position: absolute; left: 50%; bottom: 4px; width: 78px; height: 125px;
     transform: translateX(-50%);
     background: linear-gradient(#7a4a24, #4b2c13);
-    border-radius: 0 0 14px 14px;
-    z-index: 1;
+    border-radius: 0 0 14px 14px; z-index: 1;
   }
-
   .layer {
-    position: absolute;
-    left: 50%;
-    width: 0;
-    height: 0;
+    position: absolute; left: 50%; width: 0; height: 0;
     transform: translateX(-50%);
-    border-left: solid transparent;
-    border-right: solid transparent;
+    border-left: solid transparent; border-right: solid transparent;
     border-bottom: solid #228b44;
-    filter: drop-shadow(0 14px 12px rgba(0,0,0,.3));
-    z-index: 2;
+    filter: drop-shadow(0 14px 12px rgba(0,0,0,.3)); z-index: 2;
   }
-  .layer.l1 {
-    top: 220px;
-    border-left-width: 205px;
-    border-right-width: 205px;
-    border-bottom-width: 340px;
-    border-bottom-color: #1f8a42;
-  }
-  .layer.l2 {
-    top: 120px;
-    border-left-width: 164px;
-    border-right-width: 164px;
-    border-bottom-width: 300px;
-    border-bottom-color: #26994a;
-    z-index: 3;
-  }
-  .layer.l3 {
-    top: 36px;
-    border-left-width: 118px;
-    border-right-width: 118px;
-    border-bottom-width: 245px;
-    border-bottom-color: #2da852;
-    z-index: 4;
-  }
+  .layer.l1 { top: 220px; border-left-width: 205px; border-right-width: 205px; border-bottom-width: 340px; border-bottom-color: #1f8a42; }
+  .layer.l2 { top: 120px; border-left-width: 164px; border-right-width: 164px; border-bottom-width: 300px; border-bottom-color: #26994a; z-index: 3; }
+  .layer.l3 { top: 36px; border-left-width: 118px; border-right-width: 118px; border-bottom-width: 245px; border-bottom-color: #2da852; z-index: 4; }
 
   .star {
-    position: absolute;
-    left: 50%;
-    top: -8px;
-    transform: translateX(-50%);
-    font-size: 78px;
-    z-index: 5;
+    position: absolute; left: 50%; top: -8px; transform: translateX(-50%);
+    font-size: 78px; z-index: 5;
     filter: drop-shadow(0 0 18px #ffd166);
-    pointer-events: none;
-    user-select: none;
+    pointer-events: none; user-select: none;
   }
 
   .ornament {
     position: absolute;
     width: calc(50px * var(--size-factor, 0.8));
     height: calc(70px * var(--size-factor, 0.8));
-    z-index: 20;
-    pointer-events: none;
-    user-select: none;
-    display: grid;
-    place-items: center;
+    z-index: 20; pointer-events: none; user-select: none;
+    display: grid; place-items: center;
     transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scale(var(--sc, 1));
     animation: pop .18s ease-out;
   }
@@ -146,207 +91,83 @@
     height: calc(42px * var(--size-factor, 0.8));
   }
   .ornament img {
-    max-width: 100%;
-    max-height: 100%;
-    width: auto;
-    height: auto;
-    object-fit: contain;
-    display: block;
+    max-width: 100%; max-height: 100%; width: auto; height: auto;
+    object-fit: contain; display: block;
     filter:
       drop-shadow(0 0 1px rgba(255,255,255,.95))
       drop-shadow(0 0 5px rgba(255,235,170,.75))
       drop-shadow(0 4px 5px rgba(0,0,0,.55));
   }
-  .ornament img.no-trim {
-    mix-blend-mode: multiply;
-  }
-  .ornament .fallback {
-    font-size: 22px;
-    line-height: 1;
-    filter: drop-shadow(0 0 6px rgba(255,255,255,.6));
-  }
+  .ornament img.no-trim { mix-blend-mode: multiply; }
+  .ornament .fallback { font-size: 22px; line-height: 1; }
 
   @keyframes pop {
     from { transform: translate(-50%, -50%) scale(.4); opacity: 0; }
     to   { transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scale(var(--sc, 1)); opacity: 1; }
   }
 
-  .side {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    position: sticky;
-    top: 20px;
-  }
-  @media (max-width: 920px) {
-    .side { position: static; }
-  }
+  .side { display: flex; flex-direction: column; gap: 14px; position: sticky; top: 20px; }
+  @media (max-width: 920px) { .side { position: static; } }
 
   .panel {
     background: rgba(255,255,255,.06);
     border: 1px solid rgba(255,255,255,.12);
-    border-radius: 20px;
-    padding: 14px;
+    border-radius: 20px; padding: 14px;
   }
   .panel h2 { margin: 0 0 10px; font-size: 18px; }
 
-  .controls-row {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-bottom: 12px;
-  }
-
-  .size-row {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 13px;
-    color: #d6e0ea;
-    flex-wrap: wrap;
-  }
+  .controls-row { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+  .size-row { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #d6e0ea; flex-wrap: wrap; }
   .size-btn {
-    border: 1px solid rgba(255,255,255,.2);
-    background: rgba(255,255,255,.08);
-    color: #fff;
-    border-radius: 999px;
-    padding: 5px 10px;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
+    border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.08);
+    color: #fff; border-radius: 999px; padding: 5px 10px;
+    font-size: 12px; font-weight: 700; cursor: pointer;
   }
-  .size-btn.active {
-    background: #ffd166;
-    color: #17212b;
-    border-color: #ffd166;
-  }
+  .size-btn.active { background: #ffd166; color: #17212b; border-color: #ffd166; }
 
-  .bg-toggle {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 13px;
-    color: #d6e0ea;
-    cursor: pointer;
-  }
+  .bg-toggle { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #d6e0ea; cursor: pointer; }
   .bg-toggle input { accent-color: #ffd166; width: 16px; height: 16px; }
 
-  .items {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-  }
+  .items { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .item {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px;
-    border-radius: 14px;
-    border: 1px solid rgba(255,255,255,.14);
-    background: rgba(255,255,255,.06);
-    color: #fff;
-    cursor: pointer;
-    text-align: left;
-    transition: .15s;
-    min-height: 58px;
+    display: flex; align-items: center; gap: 8px; padding: 8px;
+    border-radius: 14px; border: 1px solid rgba(255,255,255,.14);
+    background: rgba(255,255,255,.06); color: #fff;
+    cursor: pointer; text-align: left; transition: .15s; min-height: 58px;
   }
-  .item:hover {
-    transform: translateY(-1px);
-    background: rgba(255,255,255,.1);
-  }
-  .item.selected {
-    outline: 2px solid #ffd166;
-    background: rgba(255,209,102,.18);
-  }
-  .item.empty {
-    border-style: dashed;
-    border-color: rgba(255,209,102,.55);
-    opacity: .7;
-  }
-  .item .thumb {
-    width: 36px;
-    height: 36px;
-    object-fit: contain;
-    flex: 0 0 36px;
-    filter: drop-shadow(0 0 1px #fff);
-  }
-  .item .thumb.no-trim {
-    mix-blend-mode: multiply;
-  }
-  .item .thumb-placeholder {
-    width: 36px;
-    height: 36px;
-    flex: 0 0 36px;
-    display: grid;
-    place-items: center;
-    font-size: 20px;
-  }
+  .item:hover { transform: translateY(-1px); background: rgba(255,255,255,.1); }
+  .item.selected { outline: 2px solid #ffd166; background: rgba(255,209,102,.18); }
+  .item.empty { border-style: dashed; border-color: rgba(255,209,102,.55); opacity: .75; }
+  .item .thumb { width: 36px; height: 36px; object-fit: contain; flex: 0 0 36px; filter: drop-shadow(0 0 1px #fff); }
+  .item .thumb.no-trim { mix-blend-mode: multiply; }
+  .item .thumb-placeholder { width: 36px; height: 36px; flex: 0 0 36px; display: grid; place-items: center; font-size: 20px; }
   .item .name { font-size: 12px; line-height: 1.15; }
 
-  .stats {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    flex-wrap: wrap;
-  }
-  .badge {
-    background: #ffd166;
-    color: #17212b;
-    border-radius: 999px;
-    padding: 6px 10px;
-    font-weight: 800;
-  }
+  .stats { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .badge { background: #ffd166; color: #17212b; border-radius: 999px; padding: 6px 10px; font-weight: 800; }
 
   button.ctrl {
-    border: 0;
-    border-radius: 14px;
-    padding: 10px 14px;
-    font-weight: 700;
-    cursor: pointer;
-    background: #ffd166;
-    color: #17212b;
+    border: 0; border-radius: 14px; padding: 10px 14px;
+    font-weight: 700; cursor: pointer; background: #ffd166; color: #17212b;
   }
-  button.ctrl.secondary {
-    background: rgba(255,255,255,.12);
-    color: #fff;
-  }
+  button.ctrl.secondary { background: rgba(255,255,255,.12); color: #fff; }
   button.ctrl:disabled { opacity: .5; cursor: not-allowed; }
 
   .hint { color: #b9c7d6; font-size: 13px; margin: 10px 0 0; }
 
   .toast {
-    position: fixed;
-    left: 50%;
-    bottom: 22px;
-    transform: translateX(-50%);
-    background: #fff;
-    color: #17212b;
-    padding: 10px 16px;
-    border-radius: 999px;
-    font-weight: 700;
-    opacity: 0;
-    pointer-events: none;
-    transition: .2s;
-    z-index: 100;
-    max-width: 90vw;
-    text-align: center;
+    position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%);
+    background: #fff; color: #17212b; padding: 10px 16px; border-radius: 999px;
+    font-weight: 700; opacity: 0; pointer-events: none; transition: .2s;
+    z-index: 100; max-width: 90vw; text-align: center;
   }
-  .toast.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(-6px);
-  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(-6px); }
 
   .confetti {
-    position: fixed;
-    width: 10px;
-    height: 14px;
-    z-index: 99;
-    pointer-events: none;
+    position: fixed; width: 10px; height: 14px; z-index: 99; pointer-events: none;
     animation: fall 1.5s linear forwards;
   }
-  @keyframes fall {
-    to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
-  }
+  @keyframes fall { to { transform: translateY(110vh) rotate(720deg); opacity: 0; } }
 </style>
 </head>
 <body>
@@ -415,39 +236,15 @@
   const MAX = 40;
 
   const itemsData = [
-    {
-      id: 'baaz-1',
-      name: 'Запчасть BAAZ 1',
-      img: 'images/baaz-1.png',
-      fallback: '🛠️',
-      isPart: true
-    },
-    {
-      id: 'baaz-2',
-      name: 'Запчасть BAAZ 2',
-      img: 'images/baaz-2.png',
-      fallback: '⚙️',
-      isPart: true
-    },
-    {
-      id: 'baaz-3',
-      name: 'Запчасть BAAZ 3',
-      img: 'images/baaz-3.png',
-      fallback: '🛠️',
-      isPart: true
-    },
-    {
-      id: 'baaz-4',
-      name: 'Запчасть BAAZ 4',
-      img: 'images/baaz-4.png',
-      fallback: '🔩',
-      isPart: true
-    },
+    { id: 'baaz-1', name: 'Запчасть BAAZ 1', img: 'baaz-1.png', fallback: '🛠️', isPart: true },
+    { id: 'baaz-2', name: 'Запчасть BAAZ 2', img: 'baaz-2.png', fallback: '⚙️', isPart: true },
+    { id: 'baaz-3', name: 'Запчасть BAAZ 3', img: 'baaz-3.png', fallback: '🛠️', isPart: true },
+    { id: 'baaz-4', name: 'Запчасть BAAZ 4', img: 'baaz-4.png', fallback: '🔩', isPart: true },
     {
       id: 'garland',
       name: 'Гирлянда огоньки',
       img: 'https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-8jxw-p-kartinki-girlyanda-ogonki-na-prozrachnom-f-4.png',
-      removeBg: false,
+      localImg: 'garland.png',
       wide: true,
       fallback: '✨'
     },
@@ -455,7 +252,7 @@
       id: 'gift',
       name: 'Подарок',
       img: 'https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-ya4e-p-kartinki-narisovannie-podarki-na-prozrachn-1.png',
-      removeBg: false,
+      localImg: 'gift.png',
       fallback: '🎁'
     }
   ];
@@ -484,30 +281,48 @@
     const scale = Math.max(0.45, Math.min(scaleX, scaleY, 1.15));
     document.documentElement.style.setProperty('--tree-scale', scale.toFixed(3));
   }
-
-  if ('ResizeObserver' in window) {
-    new ResizeObserver(fitTree).observe(treeWrap);
-  }
+  if ('ResizeObserver' in window) new ResizeObserver(fitTree).observe(treeWrap);
   window.addEventListener('resize', fitTree);
   fitTree();
 
-  function showToast(msg) {
+  function showToast(msg, ms = 2200) {
     toastEl.textContent = msg;
     toastEl.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), ms);
+  }
+
+  function tryLoadImage(src) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      if (/^https?:\/\//i.test(src)) img.referrerPolicy = 'no-referrer';
+      img.onload = () => resolve({ ok: true, w: img.naturalWidth, h: img.naturalHeight });
+      img.onerror = () => resolve({ ok: false });
+      img.src = src;
+    });
+  }
+
+  async function resolveFirstAvailable(candidates) {
+    for (const src of candidates) {
+      if (!src) continue;
+      const res = await tryLoadImage(src);
+      if (res.ok) return { src, w: res.w, h: res.h };
+    }
+    return null;
+  }
+
+  function unique(list) {
+    return Array.from(new Set(list.filter(Boolean)));
   }
 
   function processPartImage(src, doRemoveBg) {
     return new Promise((resolve) => {
       const img = new Image();
+      if (/^https?:\/\//i.test(src)) img.referrerPolicy = 'no-referrer';
 
       img.onload = () => {
         const fallbackWide = img.naturalWidth > img.naturalHeight * 1.3;
-
-        if (!doRemoveBg) {
-          return resolve({ src, wide: fallbackWide, tainted: false });
-        }
+        if (!doRemoveBg) return resolve({ src, wide: fallbackWide, tainted: false });
 
         try {
           const maxSide = 480;
@@ -516,37 +331,27 @@
           const h = Math.max(1, Math.round(img.naturalHeight * scale));
 
           const canvas = document.createElement('canvas');
-          canvas.width = w;
-          canvas.height = h;
+          canvas.width = w; canvas.height = h;
           const ctx = canvas.getContext('2d', { willReadFrequently: true });
           ctx.drawImage(img, 0, 0, w, h);
 
           let imgData;
-          try {
-            imgData = ctx.getImageData(0, 0, w, h);
-          } catch (e) {
-            return resolve({ src, wide: fallbackWide, tainted: true });
-          }
+          try { imgData = ctx.getImageData(0, 0, w, h); }
+          catch (e) { return resolve({ src, wide: fallbackWide, tainted: true }); }
 
           const data = imgData.data;
-
           const isWhite = (i) => {
             const r = data[i], g = data[i + 1], b = data[i + 2];
-            const min = Math.min(r, g, b);
-            const max = Math.max(r, g, b);
+            const min = Math.min(r, g, b), max = Math.max(r, g, b);
             return min > 234 && (max - min) < 24;
           };
 
           const visited = new Uint8Array(w * h);
           const stack = [];
-
           const push = (x, y) => {
             const p = y * w + x;
             if (visited[p]) return;
-            if (isWhite(p * 4)) {
-              visited[p] = 1;
-              stack.push(p);
-            }
+            if (isWhite(p * 4)) { visited[p] = 1; stack.push(p); }
           };
 
           for (let x = 0; x < w; x++) { push(x, 0); push(x, h - 1); }
@@ -555,10 +360,7 @@
           while (stack.length) {
             const p = stack.pop();
             data[p * 4 + 3] = 0;
-
-            const x = p % w;
-            const y = (p - x) / w;
-
+            const x = p % w, y = (p - x) / w;
             if (x > 0) push(x - 1, y);
             if (x < w - 1) push(x + 1, y);
             if (y > 0) push(x, y - 1);
@@ -568,22 +370,17 @@
           const copy = new Uint8ClampedArray(data);
           for (let y = 1; y < h - 1; y++) {
             for (let x = 1; x < w - 1; x++) {
-              const p = y * w + x;
-              const i = p * 4;
+              const p = y * w + x, i = p * 4;
               if (copy[i + 3] === 0) continue;
-
               const nearTransparent =
                 copy[(p - 1) * 4 + 3] === 0 ||
                 copy[(p + 1) * 4 + 3] === 0 ||
                 copy[(p - w) * 4 + 3] === 0 ||
                 copy[(p + w) * 4 + 3] === 0;
-
               if (nearTransparent) {
                 const minC = Math.min(copy[i], copy[i + 1], copy[i + 2]);
                 if (minC > 185) {
-                  data[i + 3] = Math.round(
-                    data[i + 3] * Math.max(0, (245 - minC) / 60)
-                  );
+                  data[i + 3] = Math.round(data[i + 3] * Math.max(0, (245 - minC) / 60));
                 }
               }
             }
@@ -603,9 +400,7 @@
             }
           }
 
-          if (maxX < minX || maxY < minY) {
-            return resolve({ src, wide: fallbackWide, tainted: false });
-          }
+          if (maxX < minX || maxY < minY) return resolve({ src, wide: fallbackWide, tainted: false });
 
           const pad = 4;
           minX = Math.max(0, minX - pad);
@@ -613,19 +408,12 @@
           maxX = Math.min(w - 1, maxX + pad);
           maxY = Math.min(h - 1, maxY + pad);
 
-          const cw = maxX - minX + 1;
-          const ch = maxY - minY + 1;
-
+          const cw = maxX - minX + 1, ch = maxY - minY + 1;
           const out = document.createElement('canvas');
-          out.width = cw;
-          out.height = ch;
+          out.width = cw; out.height = ch;
           out.getContext('2d').drawImage(canvas, minX, minY, cw, ch, 0, 0, cw, ch);
 
-          resolve({
-            src: out.toDataURL('image/png'),
-            wide: cw > ch * 1.25,
-            tainted: false
-          });
+          resolve({ src: out.toDataURL('image/png'), wide: cw > ch * 1.25, tainted: false });
         } catch (e) {
           resolve({ src, wide: fallbackWide, tainted: true });
         }
@@ -645,13 +433,13 @@
       btn.type = 'button';
 
       const hasImage = !!p.displaySrc;
-
-      if (!hasImage && p.isPart) btn.classList.add('empty');
+      if (!hasImage) btn.classList.add('empty');
       if (selected && selected.id === p.id) btn.classList.add('selected');
 
       if (hasImage) {
         const img = document.createElement('img');
         img.className = 'thumb' + (p.tainted ? ' no-trim' : '');
+        if (/^https?:\/\//i.test(p.displaySrc)) img.referrerPolicy = 'no-referrer';
         img.src = p.displaySrc;
         img.alt = p.name;
         img.onerror = () => {
@@ -676,14 +464,12 @@
 
       btn.addEventListener('click', () => {
         if (!p.displaySrc) {
-          showToast('Картинка не загрузилась');
+          showToast('Фото не найдено. Проверьте, что ' + p.img + ' лежит рядом с index.html');
           return;
         }
-
         selected = p;
         document.querySelectorAll('.item').forEach((el) => el.classList.remove('selected'));
         btn.classList.add('selected');
-
         hintEl.textContent = `Выбрано: ${p.name}. Кликни по ёлке.`;
       });
 
@@ -692,29 +478,41 @@
   }
 
   async function loadItems() {
-    const parts = itemsData.filter((p) => p.isPart);
+    const missing = [];
 
-    await Promise.all(parts.map(async (p) => {
-      const loaded = await new Promise((resolve) => {
-        const img = new Image();
-        img.onload = () => resolve({ ok: true });
-        img.onerror = () => resolve({ ok: false });
-        img.src = p.img;
-      });
+    await Promise.all(itemsData.filter((p) => p.isPart).map(async (p) => {
+      const candidates = unique([
+        p.img,
+        'images/' + p.img,
+        p.id + '.jpg',
+        p.id + '.jpeg',
+        p.id + '.webp',
+        'images/' + p.id + '.jpg',
+        'images/' + p.id + '.png'
+      ]);
 
-      if (!loaded.ok) return;
+      const found = await resolveFirstAvailable(candidates);
+      if (!found) {
+        missing.push(p.img);
+        return;
+      }
 
-      const processed = await processPartImage(p.img, bgToggle.checked);
-      p.originalSrc = p.img;
+      const processed = await processPartImage(found.src, bgToggle.checked);
+      p.originalSrc = found.src;
       p.displaySrc = processed.src;
       p.wide = processed.wide;
       p.tainted = processed.tainted;
     }));
 
-    itemsData.filter((p) => !p.isPart).forEach((p) => {
-      p.displaySrc = p.img;
-      p.tainted = false;
-    });
+    await Promise.all(itemsData.filter((p) => !p.isPart).map(async (p) => {
+      const candidates = unique([
+        p.localImg,
+        'images/' + p.localImg,
+        p.img
+      ]);
+      const found = await resolveFirstAvailable(candidates);
+      p.displaySrc = found ? found.src : '';
+    }));
 
     const firstLoaded = itemsData.find((p) => p.displaySrc);
     if (firstLoaded && !selected) {
@@ -723,6 +521,12 @@
     }
 
     renderItems();
+
+    if (missing.length) {
+      showToast('Не найдены: ' + missing.join(', ') + '. Файлы должны лежать в корне рядом с index.html', 5000);
+    } else {
+      showToast('Фото BAAZ загружены', 1500);
+    }
   }
 
   document.querySelectorAll('.size-btn').forEach((btn) => {
@@ -738,7 +542,6 @@
   bgToggle.addEventListener('change', async () => {
     const parts = itemsData.filter((p) => p.isPart && p.originalSrc);
     if (!parts.length) return;
-
     showToast('Пересобираю фото…');
     for (const p of parts) {
       const processed = await processPartImage(p.originalSrc, bgToggle.checked);
@@ -751,18 +554,9 @@
   });
 
   tree.addEventListener('click', (e) => {
-    if (!selected) {
-      showToast('Сначала выбери украшение справа');
-      return;
-    }
-    if (!selected.displaySrc) {
-      showToast('Картинка ещё не загрузилась');
-      return;
-    }
-    if (placed.length >= MAX) {
-      showToast('Ёлка уже переполнена 😄');
-      return;
-    }
+    if (!selected) { showToast('Сначала выбери украшение справа'); return; }
+    if (!selected.displaySrc) { showToast('Картинка не найдена'); return; }
+    if (placed.length >= MAX) { showToast('Ёлка уже переполнена 😄'); return; }
 
     const rect = tree.getBoundingClientRect();
     const scaleX = rect.width / TREE_W;
@@ -790,6 +584,7 @@
     el.style.setProperty('--sc', (0.96 + Math.random() * 0.08).toFixed(2));
 
     const img = document.createElement('img');
+    if (/^https?:\/\//i.test(p.displaySrc)) img.referrerPolicy = 'no-referrer';
     img.src = p.displaySrc;
     img.alt = p.name;
     if (p.tainted) img.classList.add('no-trim');
@@ -832,10 +627,7 @@
   });
 
   document.getElementById('done').addEventListener('click', () => {
-    if (placed.length === 0) {
-      showToast('Повесь хотя бы одно украшение');
-      return;
-    }
+    if (placed.length === 0) { showToast('Повесь хотя бы одно украшение'); return; }
     showToast(`Готово! На ёлке ${placed.length} украшение(й) 🎉`);
     confetti();
   });
