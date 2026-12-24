@@ -183,7 +183,6 @@
   }
   @keyframes fall { to { transform: translateY(110vh) rotate(720deg); opacity: 0; } }
 
-  /* Модальное окно поздравления */
   .modal-backdrop {
     position: fixed; inset: 0; background: rgba(5, 12, 20, .72);
     display: none; align-items: center; justify-content: center;
@@ -191,7 +190,7 @@
   }
   .modal-backdrop.show { display: flex; }
   .modal-card {
-    width: 100%; max-width: 520px;
+    width: 100%; max-width: 480px;
     background: linear-gradient(160deg, #23466b, #102131);
     border: 1px solid rgba(255, 209, 102, .55);
     border-radius: 24px;
@@ -206,23 +205,14 @@
   }
   .modal-card h2 { margin: 0 0 10px; font-size: clamp(22px, 4vw, 28px); color: #ffd166; }
   .modal-card p { margin: 8px 0; color: #e6eef7; line-height: 1.45; }
-  .reward-box {
-    margin: 16px 0;
-    padding: 14px;
-    border-radius: 16px;
-    background: rgba(255, 209, 102, .16);
-    border: 1px solid rgba(255, 209, 102, .45);
-    color: #fff;
-    font-weight: 700;
-  }
-  .modal-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+  .modal-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>Наряди ёлку продукцией BAAZ</h1>
   <div class="sub">
-    Выберите игрушку справа и кликните по ёлке. Когда закончите — нажмите «Готово», чтобы получить поздравление и сюрприз!
+    Выберите игрушку справа и кликните по ёлке. Когда закончите — нажмите «Готово», чтобы увидеть поздравление!
   </div>
 
   <div class="game">
@@ -260,7 +250,7 @@
 
         <div class="items" id="items"></div>
         <p class="hint" id="hint">
-          Выберите игрушку или украшение, затем кликните по ёлке.
+          Выберите игрушку или украшение, затем кликните по ёлке. (версия 15)
         </p>
       </div>
 
@@ -269,10 +259,10 @@
           <span class="badge">Наряжено: <span id="count">0</span></span>
           <button id="undo" class="ctrl secondary" disabled>Отменить</button>
           <button id="reset" class="ctrl secondary">Сбросить</button>
-          <button id="done" class="ctrl">Готово 🎁</button>
+          <button id="done" class="ctrl">Готово</button>
         </div>
         <div class="finish-tip">
-          🎄 Закончили наряжать ёлку? Нажмите <b>«Готово 🎁»</b>, чтобы увидеть поздравление и получить новогодний сюрприз!
+          🎄 Закончили наряжать ёлку? Нажмите <b>«Готово»</b>, чтобы увидеть поздравление!
         </div>
       </div>
     </aside>
@@ -281,18 +271,12 @@
 
 <div class="toast" id="toast"></div>
 
-<!-- Модальное окно -->
 <div class="modal-backdrop" id="modalBackdrop">
   <div class="modal-card">
     <h2>🎄 Какая красивая ёлка получилась!</h2>
     <p>Вы отлично постарались и нарядили ёлку продукцией <b>BAAZ</b>.</p>
     <p>Повешено украшений: <b id="modalCount">0</b> шт.</p>
-    <div class="reward-box">
-      🎁 <b>Ваш новогодний сюрприз от BAAZ:</b><br>
-      С Новым годом! Пусть он принесёт тепло, удачу и приятные подарки.<br>
-      <small>(Здесь можно указать промокод или приз: например, BAAZ-NEW-YEAR)</small>
-    </div>
-    <p>Спасибо, что нарядили ёлку вместе с нами!</p>
+    <p>Пусть Новый год принесёт тепло, уют и праздничное настроение!</p>
     <div class="modal-actions">
       <button class="ctrl secondary" id="modalClose" type="button">Нарядить ещё</button>
     </div>
@@ -300,6 +284,8 @@
 </div>
 
 <script>
+  console.log('BAAZ v15 loaded');
+
   const TREE_W = 520;
   const TREE_H = 680;
   const MAX = 40;
@@ -332,28 +318,28 @@
     {
       id: 'baaz-1',
       name: 'Игрушка «амортизатор»',
-      candidates: ['baaz-1.png?v=12', 'images/baaz-1.png?v=12', 'baaz-1.png', 'images/baaz-1.png', 'baaz-1.PNG', 'images/baaz-1.PNG'],
+      candidates: ['baaz-1.png?v=15', 'images/baaz-1.png?v=15', 'baaz-1.png', 'images/baaz-1.png', 'baaz-1.PNG', 'images/baaz-1.PNG'],
       fallback: '⚙️',
       isPart: true
     },
     {
       id: 'baaz-2',
       name: 'Игрушка «домкрат»',
-      candidates: ['baaz-2.png?v=12', 'images/baaz-2.png?v=12', 'baaz-2.png', 'images/baaz-2.png', 'baaz-2.PNG', 'images/baaz-2.PNG'],
+      candidates: ['baaz-2.png?v=15', 'images/baaz-2.png?v=15', 'baaz-2.png', 'images/baaz-2.png', 'baaz-2.PNG', 'images/baaz-2.PNG'],
       fallback: '🛠️',
       isPart: true
     },
     {
       id: 'baaz-3',
       name: 'Игрушка «штанга»',
-      candidates: ['baaz-3.png?v=12', 'images/baaz-3.png?v=12', 'baaz-3.png', 'images/baaz-3.png', 'baaz-3.PNG', 'images/baaz-3.PNG'],
+      candidates: ['baaz-3.png?v=15', 'images/baaz-3.png?v=15', 'baaz-3.png', 'images/baaz-3.png', 'baaz-3.PNG', 'images/baaz-3.PNG'],
       fallback: '🔩',
       isPart: true
     },
     {
       id: 'baaz-4',
       name: 'Игрушка «гайка»',
-      candidates: ['baaz-4.png?v=12', 'images/baaz-4.png?v=12', 'baaz-4.png', 'images/baaz-4.png', 'baaz-4.PNG', 'images/baaz-4.PNG'],
+      candidates: ['baaz-4.png?v=15', 'images/baaz-4.png?v=15', 'baaz-4.png', 'images/baaz-4.png', 'baaz-4.PNG', 'images/baaz-4.PNG'],
       fallback: '🔧',
       isPart: true
     },
@@ -361,8 +347,8 @@
       id: 'garland',
       name: 'Гирлянда огоньки',
       candidates: [
-        'garland.png?v=12',
-        'images/garland.png?v=12',
+        'garland.png?v=15',
+        'images/garland.png?v=15',
         'https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-8jxw-p-kartinki-girlyanda-ogonki-na-prozrachnom-f-4.png'
       ],
       svgFallback: GARLAND_SVG,
@@ -374,8 +360,8 @@
       id: 'gift',
       name: 'Подарок',
       candidates: [
-        'gift.png?v=12',
-        'images/gift.png?v=12',
+        'gift.png?v=15',
+        'images/gift.png?v=15',
         'https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-ya4e-p-kartinki-narisovannie-podarki-na-prozrachn-1.png'
       ],
       svgFallback: GIFT_SVG,
@@ -619,7 +605,7 @@
         selected = p;
         document.querySelectorAll('.item').forEach((el) => el.classList.remove('selected'));
         btn.classList.add('selected');
-        hintEl.textContent = `Выбрано: ${p.name}. Кликни по ёлке.`;
+        hintEl.textContent = `Выбрано: ${p.name}. Кликни по ёлке. (версия 15)`;
       });
 
       itemsEl.appendChild(btn);
@@ -661,7 +647,7 @@
     const firstLoaded = itemsData.find((p) => p.displaySrc);
     if (firstLoaded && !selected) {
       selected = firstLoaded;
-      hintEl.textContent = `Выбрано: ${selected.name}. Кликни по ёлке.`;
+      hintEl.textContent = `Выбрано: ${selected.name}. Кликни по ёлке. (версия 15)`;
       renderItems();
     }
 
