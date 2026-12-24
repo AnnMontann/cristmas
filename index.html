@@ -149,6 +149,17 @@
   .stats { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   .badge { background: #ffd166; color: #17212b; border-radius: 999px; padding: 6px 10px; font-weight: 800; }
 
+  .finish-tip {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: rgba(255, 209, 102, .14);
+    border: 1px dashed rgba(255, 209, 102, .6);
+    color: #ffe8a3;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+
   button.ctrl {
     border: 0; border-radius: 14px; padding: 10px 14px;
     font-weight: 700; cursor: pointer; background: #ffd166; color: #17212b;
@@ -171,13 +182,47 @@
     animation: fall 1.5s linear forwards;
   }
   @keyframes fall { to { transform: translateY(110vh) rotate(720deg); opacity: 0; } }
+
+  /* Модальное окно поздравления */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(5, 12, 20, .72);
+    display: none; align-items: center; justify-content: center;
+    padding: 16px; z-index: 200; backdrop-filter: blur(4px);
+  }
+  .modal-backdrop.show { display: flex; }
+  .modal-card {
+    width: 100%; max-width: 520px;
+    background: linear-gradient(160deg, #23466b, #102131);
+    border: 1px solid rgba(255, 209, 102, .55);
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 24px 60px rgba(0,0,0,.55);
+    text-align: center;
+    animation: modalIn .25s ease-out;
+  }
+  @keyframes modalIn {
+    from { transform: scale(.9); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+  }
+  .modal-card h2 { margin: 0 0 10px; font-size: clamp(22px, 4vw, 28px); color: #ffd166; }
+  .modal-card p { margin: 8px 0; color: #e6eef7; line-height: 1.45; }
+  .reward-box {
+    margin: 16px 0;
+    padding: 14px;
+    border-radius: 16px;
+    background: rgba(255, 209, 102, .16);
+    border: 1px solid rgba(255, 209, 102, .45);
+    color: #fff;
+    font-weight: 700;
+  }
+  .modal-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>Наряди ёлку продукцией BAAZ</h1>
   <div class="sub">
-    Выберите украшение справа и кликните по ёлке — повесьте запчасти BAAZ, гирлянду и подарок.
+    Выберите игрушку справа и кликните по ёлке. Когда закончите — нажмите «Готово», чтобы получить поздравление и сюрприз!
   </div>
 
   <div class="game">
@@ -224,7 +269,10 @@
           <span class="badge">Наряжено: <span id="count">0</span></span>
           <button id="undo" class="ctrl secondary" disabled>Отменить</button>
           <button id="reset" class="ctrl secondary">Сбросить</button>
-          <button id="done" class="ctrl">Готово</button>
+          <button id="done" class="ctrl">Готово 🎁</button>
+        </div>
+        <div class="finish-tip">
+          🎄 Закончили наряжать ёлку? Нажмите <b>«Готово 🎁»</b>, чтобы увидеть поздравление и получить новогодний сюрприз!
         </div>
       </div>
     </aside>
@@ -232,6 +280,24 @@
 </div>
 
 <div class="toast" id="toast"></div>
+
+<!-- Модальное окно -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal-card">
+    <h2>🎄 Какая красивая ёлка получилась!</h2>
+    <p>Вы отлично постарались и нарядили ёлку продукцией <b>BAAZ</b>.</p>
+    <p>Повешено украшений: <b id="modalCount">0</b> шт.</p>
+    <div class="reward-box">
+      🎁 <b>Ваш новогодний сюрприз от BAAZ:</b><br>
+      С Новым годом! Пусть он принесёт тепло, удачу и приятные подарки.<br>
+      <small>(Здесь можно указать промокод или приз: например, BAAZ-NEW-YEAR)</small>
+    </div>
+    <p>Спасибо, что нарядили ёлку вместе с нами!</p>
+    <div class="modal-actions">
+      <button class="ctrl secondary" id="modalClose" type="button">Нарядить ещё</button>
+    </div>
+  </div>
+</div>
 
 <script>
   const TREE_W = 520;
@@ -265,38 +331,38 @@
   const itemsData = [
     {
       id: 'baaz-1',
-      name: 'Игрушка «домкрат»',
-      candidates: ['baaz-1.png?v=10', 'images/baaz-1.png?v=10', 'baaz-1.png', 'images/baaz-1.png', 'baaz-1.PNG', 'images/baaz-1.PNG'],
-      fallback: '🛠️',
-      isPart: true
-    },
-    {
-      id: 'baaz-2',
-      name: 'Амортизатор',
-      candidates: ['baaz-2.png?v=10', 'images/baaz-2.png?v=10', 'baaz-2.png', 'images/baaz-2.png', 'baaz-2.PNG', 'images/baaz-2.PNG'],
+      name: 'Игрушка «амортизатор»',
+      candidates: ['baaz-1.png?v=12', 'images/baaz-1.png?v=12', 'baaz-1.png', 'images/baaz-1.png', 'baaz-1.PNG', 'images/baaz-1.PNG'],
       fallback: '⚙️',
       isPart: true
     },
     {
-      id: 'baaz-3',
-      name: 'Гайка',
-      candidates: ['baaz-3.png?v=10', 'images/baaz-3.png?v=10', 'baaz-3.png', 'images/baaz-3.png', 'baaz-3.PNG', 'images/baaz-3.PNG'],
+      id: 'baaz-2',
+      name: 'Игрушка «домкрат»',
+      candidates: ['baaz-2.png?v=12', 'images/baaz-2.png?v=12', 'baaz-2.png', 'images/baaz-2.png', 'baaz-2.PNG', 'images/baaz-2.PNG'],
       fallback: '🛠️',
       isPart: true
     },
     {
-      id: 'baaz-4',
-      name: 'Штанга реактивная',
-      candidates: ['baaz-4.png?v=10', 'images/baaz-4.png?v=10', 'baaz-4.png', 'images/baaz-4.png', 'baaz-4.PNG', 'images/baaz-4.PNG'],
+      id: 'baaz-3',
+      name: 'Игрушка «штанга»',
+      candidates: ['baaz-3.png?v=12', 'images/baaz-3.png?v=12', 'baaz-3.png', 'images/baaz-3.png', 'baaz-3.PNG', 'images/baaz-3.PNG'],
       fallback: '🔩',
+      isPart: true
+    },
+    {
+      id: 'baaz-4',
+      name: 'Игрушка «гайка»',
+      candidates: ['baaz-4.png?v=12', 'images/baaz-4.png?v=12', 'baaz-4.png', 'images/baaz-4.png', 'baaz-4.PNG', 'images/baaz-4.PNG'],
+      fallback: '🔧',
       isPart: true
     },
     {
       id: 'garland',
       name: 'Гирлянда огоньки',
       candidates: [
-        'garland.png?v=10',
-        'images/garland.png?v=10',
+        'garland.png?v=12',
+        'images/garland.png?v=12',
         'https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-8jxw-p-kartinki-girlyanda-ogonki-na-prozrachnom-f-4.png'
       ],
       svgFallback: GARLAND_SVG,
@@ -308,8 +374,8 @@
       id: 'gift',
       name: 'Подарок',
       candidates: [
-        'gift.png?v=10',
-        'images/gift.png?v=10',
+        'gift.png?v=12',
+        'images/gift.png?v=12',
         'https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-ya4e-p-kartinki-narisovannie-podarki-na-prozrachn-1.png'
       ],
       svgFallback: GIFT_SVG,
@@ -330,6 +396,9 @@
   const toastEl = document.getElementById('toast');
   const undoBtn = document.getElementById('undo');
   const bgToggle = document.getElementById('bgToggle');
+  const modalBackdrop = document.getElementById('modalBackdrop');
+  const modalCount = document.getElementById('modalCount');
+  const modalClose = document.getElementById('modalClose');
   let toastTimer;
 
   document.documentElement.style.setProperty('--size-factor', sizeFactor);
@@ -711,15 +780,26 @@
 
   document.getElementById('done').addEventListener('click', () => {
     if (placed.length === 0) {
-      showToast('Повесь хотя бы одно украшение');
+      showToast('Повесь хотя бы одну игрушку, а потом нажимай «Готово»');
       return;
     }
-    showToast(`Готово! На ёлке ${placed.length} украшение(й) 🎉`);
+    modalCount.textContent = placed.length;
+    modalBackdrop.classList.add('show');
     confetti();
   });
 
+  modalClose.addEventListener('click', () => {
+    modalBackdrop.classList.remove('show');
+  });
+
+  modalBackdrop.addEventListener('click', (e) => {
+    if (e.target === modalBackdrop) {
+      modalBackdrop.classList.remove('show');
+    }
+  });
+
   function confetti() {
-    for (let i = 0; i < 60; i++) {
+    for (let i = 0; i < 70; i++) {
       const c = document.createElement('div');
       c.className = 'confetti';
       c.style.left = Math.random() * 100 + 'vw';
